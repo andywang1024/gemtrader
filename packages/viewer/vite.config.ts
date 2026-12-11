@@ -92,36 +92,46 @@ export default defineConfig(({ command, mode }) =>
 			}
 		: mode === "standalone" || mode === "demo"
 			? standaloneConfig(mode === "demo")
-			: {
-					plugins: [svelte()],
-					build: {
-						outDir: "dist",
-						emptyOutDir: true,
-						cssCodeSplit: false,
-						sourcemap: true,
-						lib: {
-							entry: "src/viewer.ts",
-							name: "gemTrader",
-							formats: ["iife"],
-							fileName: () => "gemtrader-viewer.iife.js",
-						},
-						rollupOptions: {
-							output: {
-								assetFileNames: (asset) =>
-									asset.names?.some((n) => n.endsWith(".css")) ? "gemtrader-viewer.css" : "[name]-[hash][extname]",
+			: mode === "pages"
+				? // `vite build --mode pages`: the same offline game as the standalone file, as a normal
+					// multi-file static site in dist-pages with relative URLs (served from a sub-path on
+					// GitHub Pages), so the art, scripts and workers load in parallel and cache.
+					{
+						plugins: [svelte()],
+						base: "./",
+						build: { outDir: "dist-pages", emptyOutDir: true },
+						define: { __DEV__: "false" },
+					}
+				: {
+						plugins: [svelte()],
+						build: {
+							outDir: "dist",
+							emptyOutDir: true,
+							cssCodeSplit: false,
+							sourcemap: true,
+							lib: {
+								entry: "src/viewer.ts",
+								name: "gemTrader",
+								formats: ["iife"],
+								fileName: () => "gemtrader-viewer.iife.js",
+							},
+							rollupOptions: {
+								output: {
+									assetFileNames: (asset) =>
+										asset.names?.some((n) => n.endsWith(".css")) ? "gemtrader-viewer.css" : "[name]-[hash][extname]",
+								},
 							},
 						},
-					},
-					server: {
-						port: 5173,
-						strictPort: false,
-						proxy: {
-							"/ws": { target: ONLINE_SERVER, ws: true },
-							"/api": { target: ONLINE_SERVER },
+						server: {
+							port: 5173,
+							strictPort: false,
+							proxy: {
+								"/ws": { target: ONLINE_SERVER, ws: true },
+								"/api": { target: ONLINE_SERVER },
+							},
 						},
-					},
-					define: {
-						__DEV__: JSON.stringify(command === "serve"),
-					},
-				}
+						define: {
+							__DEV__: JSON.stringify(command === "serve"),
+						},
+					}
 );

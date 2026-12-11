@@ -15,6 +15,7 @@
 		"build:standalone": "vite build --mode standalone",
 		"build:demo": "vite build --mode demo",
 		"build:online": "vite build --mode online",
+		"build:pages": "vite build --mode pages",
 		"prepublishOnly": "pnpm build",
 		"tsc": "svelte-check --tsconfig ./tsconfig.json",
 		"preview": "vite preview"

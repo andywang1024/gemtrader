@@ -6,6 +6,7 @@ dist
 dist-test
 dist-standalone
 dist-demo
+dist-pages
 dist-online
 packages/server/data
 online-games.jsonl

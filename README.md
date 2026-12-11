@@ -2,6 +2,8 @@
 
 一款国风宝石收集策略桌游（2–4 人），以及一个从零开始、自我对弈训练出来的桌游 AI。
 
+**[在线试玩](https://andywang1024.github.io/gemtrader/)**：打开就能玩，AI 在你的浏览器里运行，第一次加载要下载约 15 MB 的网络权重。
+
 > **English summary.** A Chinese-ink-style gem-trading engine-building card game (2–4 players) with
 > an AlphaZero-style AI: information-set MCTS guided by a policy/value network, trained from scratch
 > by self-play (first in TypeScript on the CPU, then with a Rust engine and batched GPU inference,
