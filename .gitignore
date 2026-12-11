@@ -1,0 +1,26 @@
+node_modules
+dist
+.DS_Store
+*.local
+.vite
+dist-test
+dist-standalone
+dist-demo
+dist-online
+packages/server/data
+online-games.jsonl
+.pnpm-store
+.playwright-mcp
+
+# bot training
+dist-tools
+training/.venv
+training/runs
+__pycache__
+ops/logs
+# raw analysis dumps (only the summaries are kept)
+training/analysis/**/*.jsonl
+
+# local build output (target-dir can be moved in an untracked engine-rs/.cargo/config.toml)
+engine-rs/target
+engine-rs/.cargo/config.toml

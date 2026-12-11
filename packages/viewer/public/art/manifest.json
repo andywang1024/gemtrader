@@ -1,0 +1,506 @@
+{
+	"cards": {
+		"0": {
+			"file": "cards/000.webp",
+			"source": "发展卡_072_云台玄府.png",
+			"title": "云台玄府"
+		},
+		"1": {
+			"file": "cards/001.webp",
+			"source": "发展卡_060_碧山宝行.png",
+			"title": "碧山宝行"
+		},
+		"2": {
+			"file": "cards/002.webp",
+			"source": "发展卡_077_海天珍藏.png",
+			"title": "海天珍藏"
+		},
+		"3": {
+			"file": "cards/003.webp",
+			"source": "发展卡_007_玄石初成.png",
+			"title": "玄石初成"
+		},
+		"4": {
+			"file": "cards/004.webp",
+			"source": "发展卡_030_碧岩幽藏.png",
+			"title": "碧岩幽藏"
+		},
+		"5": {
+			"file": "cards/005.webp",
+			"source": "发展卡_012_蓝溪小铺.png",
+			"title": "蓝溪小铺"
+		},
+		"6": {
+			"file": "cards/006.webp",
+			"source": "发展卡_058_青玉工坊.png",
+			"title": "青玉工坊"
+		},
+		"7": {
+			"file": "cards/007.webp",
+			"source": "发展卡_037_丹林石场.png",
+			"title": "丹林石场"
+		},
+		"8": {
+			"file": "cards/008.webp",
+			"source": "发展卡_023_冰晶初成.png",
+			"title": "冰晶初成"
+		},
+		"9": {
+			"file": "cards/009.webp",
+			"source": "发展卡_031_翠玉初成.png",
+			"title": "翠玉初成"
+		},
+		"10": {
+			"file": "cards/010.webp",
+			"source": "发展卡_061_春山珍坊.png",
+			"title": "春山珍坊"
+		},
+		"11": {
+			"file": "cards/011.webp",
+			"source": "发展卡_047_蓝桥商栈.png",
+			"title": "蓝桥商栈"
+		},
+		"12": {
+			"file": "cards/012.webp",
+			"source": "发展卡_001_溪岸玄矿.png",
+			"title": "溪岸玄矿"
+		},
+		"13": {
+			"file": "cards/013.webp",
+			"source": "发展卡_005_竹溪石场.png",
+			"title": "竹溪石场"
+		},
+		"14": {
+			"file": "cards/014.webp",
+			"source": "发展卡_083_青山玉阁.png",
+			"title": "青山玉阁"
+		},
+		"15": {
+			"file": "cards/015.webp",
+			"source": "发展卡_024_青溪采翠.png",
+			"title": "青溪采翠"
+		},
+		"16": {
+			"file": "cards/016.webp",
+			"source": "发展卡_004_山麓墨铺.png",
+			"title": "山麓墨铺"
+		},
+		"17": {
+			"file": "cards/017.webp",
+			"source": "发展卡_084_碧岫天工.png",
+			"title": "碧岫天工"
+		},
+		"18": {
+			"file": "cards/018.webp",
+			"source": "发展卡_029_竹林玉场.png",
+			"title": "竹林玉场"
+		},
+		"19": {
+			"file": "cards/019.webp",
+			"source": "发展卡_040_墨玉作坊.png",
+			"title": "墨玉作坊"
+		},
+		"20": {
+			"file": "cards/020.webp",
+			"source": "发展卡_062_翠璧雅集.png",
+			"title": "翠璧雅集"
+		},
+		"21": {
+			"file": "cards/021.webp",
+			"source": "发展卡_041_乌金雕坊.png",
+			"title": "乌金雕坊"
+		},
+		"22": {
+			"file": "cards/022.webp",
+			"source": "发展卡_066_赤城宝行.png",
+			"title": "赤城宝行"
+		},
+		"23": {
+			"file": "cards/023.webp",
+			"source": "发展卡_067_丹华珍坊.png",
+			"title": "丹华珍坊"
+		},
+		"24": {
+			"file": "cards/024.webp",
+			"source": "发展卡_003_夜泊矿舟.png",
+			"title": "夜泊矿舟"
+		},
+		"25": {
+			"file": "cards/025.webp",
+			"source": "发展卡_021_霜林石场.png",
+			"title": "霜林石场"
+		},
+		"26": {
+			"file": "cards/026.webp",
+			"source": "发展卡_054_雪月宝行.png",
+			"title": "雪月宝行"
+		},
+		"27": {
+			"file": "cards/027.webp",
+			"source": "发展卡_018_云谷晶坊.png",
+			"title": "云谷晶坊"
+		},
+		"28": {
+			"file": "cards/028.webp",
+			"source": "发展卡_052_白玉工坊.png",
+			"title": "白玉工坊"
+		},
+		"29": {
+			"file": "cards/029.webp",
+			"source": "发展卡_063_碧云精舍.png",
+			"title": "碧云精舍"
+		},
+		"30": {
+			"file": "cards/030.webp",
+			"source": "发展卡_008_碧溪采蓝.png",
+			"title": "碧溪采蓝"
+		},
+		"31": {
+			"file": "cards/031.webp",
+			"source": "发展卡_026_绿野石坊.png",
+			"title": "绿野石坊"
+		},
+		"32": {
+			"file": "cards/032.webp",
+			"source": "发展卡_087_朱阙天工.png",
+			"title": "朱阙天工"
+		},
+		"33": {
+			"file": "cards/033.webp",
+			"source": "发展卡_019_寒江晶舟.png",
+			"title": "寒江晶舟"
+		},
+		"34": {
+			"file": "cards/034.webp",
+			"source": "发展卡_055_凝光珍坊.png",
+			"title": "凝光珍坊"
+		},
+		"35": {
+			"file": "cards/035.webp",
+			"source": "发展卡_020_素石小铺.png",
+			"title": "素石小铺"
+		},
+		"36": {
+			"file": "cards/036.webp",
+			"source": "发展卡_075_沧溟天工.png",
+			"title": "沧溟天工"
+		},
+		"37": {
+			"file": "cards/037.webp",
+			"source": "发展卡_082_翠微宝阁.png",
+			"title": "翠微宝阁"
+		},
+		"38": {
+			"file": "cards/038.webp",
+			"source": "发展卡_053_素璧商栈.png",
+			"title": "素璧商栈"
+		},
+		"39": {
+			"file": "cards/039.webp",
+			"source": "发展卡_035_霞江宝舟.png",
+			"title": "霞江宝舟"
+		},
+		"40": {
+			"file": "cards/040.webp",
+			"source": "发展卡_006_寒岩幽藏.png",
+			"title": "寒岩幽藏"
+		},
+		"41": {
+			"file": "cards/041.webp",
+			"source": "发展卡_050_沧浪雅集.png",
+			"title": "沧浪雅集"
+		},
+		"42": {
+			"file": "cards/042.webp",
+			"source": "发展卡_059_翠微商栈.png",
+			"title": "翠微商栈"
+		},
+		"43": {
+			"file": "cards/043.webp",
+			"source": "发展卡_065_朱霞商栈.png",
+			"title": "朱霞商栈"
+		},
+		"44": {
+			"file": "cards/044.webp",
+			"source": "发展卡_079_琼楼天工.png",
+			"title": "琼楼天工"
+		},
+		"45": {
+			"file": "cards/045.webp",
+			"source": "发展卡_000_墨山采石.png",
+			"title": "墨山采石"
+		},
+		"46": {
+			"file": "cards/046.webp",
+			"source": "发展卡_074_瀛洲宝阁.png",
+			"title": "瀛洲宝阁"
+		},
+		"47": {
+			"file": "cards/047.webp",
+			"source": "发展卡_078_雪阙宝阁.png",
+			"title": "雪阙宝阁"
+		},
+		"48": {
+			"file": "cards/048.webp",
+			"source": "发展卡_073_玄璧天工.png",
+			"title": "玄璧天工"
+		},
+		"49": {
+			"file": "cards/049.webp",
+			"source": "发展卡_046_碧澜工坊.png",
+			"title": "碧澜工坊"
+		},
+		"50": {
+			"file": "cards/050.webp",
+			"source": "发展卡_009_江湾石埠.png",
+			"title": "江湾石埠"
+		},
+		"51": {
+			"file": "cards/051.webp",
+			"source": "发展卡_016_雪岭拾晶.png",
+			"title": "雪岭拾晶"
+		},
+		"52": {
+			"file": "cards/052.webp",
+			"source": "发展卡_064_丹玉工坊.png",
+			"title": "丹玉工坊"
+		},
+		"53": {
+			"file": "cards/053.webp",
+			"source": "发展卡_068_红璧雅集.png",
+			"title": "红璧雅集"
+		},
+		"54": {
+			"file": "cards/054.webp",
+			"source": "发展卡_044_墨玉雅集.png",
+			"title": "墨玉雅集"
+		},
+		"55": {
+			"file": "cards/055.webp",
+			"source": "发展卡_027_春江玉舟.png",
+			"title": "春江玉舟"
+		},
+		"56": {
+			"file": "cards/056.webp",
+			"source": "发展卡_076_碧霄玉宇.png",
+			"title": "碧霄玉宇"
+		},
+		"57": {
+			"file": "cards/057.webp",
+			"source": "发展卡_080_凝光玉宇.png",
+			"title": "凝光玉宇"
+		},
+		"58": {
+			"file": "cards/058.webp",
+			"source": "发展卡_015_青石初琢.png",
+			"title": "青石初琢"
+		},
+		"59": {
+			"file": "cards/059.webp",
+			"source": "发展卡_039_红玉初成.png",
+			"title": "红玉初成"
+		},
+		"60": {
+			"file": "cards/060.webp",
+			"source": "发展卡_085_玉峰珍藏.png",
+			"title": "玉峰珍藏"
+		},
+		"61": {
+			"file": "cards/061.webp",
+			"source": "发展卡_051_碧海精舍.png",
+			"title": "碧海精舍"
+		},
+		"62": {
+			"file": "cards/062.webp",
+			"source": "发展卡_011_雨渡宝舟.png",
+			"title": "雨渡宝舟"
+		},
+		"63": {
+			"file": "cards/063.webp",
+			"source": "发展卡_070_玄山宝阁.png",
+			"title": "玄山宝阁"
+		},
+		"64": {
+			"file": "cards/064.webp",
+			"source": "发展卡_036_朱砂小铺.png",
+			"title": "朱砂小铺"
+		},
+		"65": {
+			"file": "cards/065.webp",
+			"source": "发展卡_086_丹霞宝阁.png",
+			"title": "丹霞宝阁"
+		},
+		"66": {
+			"file": "cards/066.webp",
+			"source": "发展卡_043_夜市宝行.png",
+			"title": "夜市宝行"
+		},
+		"67": {
+			"file": "cards/067.webp",
+			"source": "发展卡_017_白溪矿舍.png",
+			"title": "白溪矿舍"
+		},
+		"68": {
+			"file": "cards/068.webp",
+			"source": "发展卡_034_枫谷石坊.png",
+			"title": "枫谷石坊"
+		},
+		"69": {
+			"file": "cards/069.webp",
+			"source": "发展卡_033_赤溪矿舍.png",
+			"title": "赤溪矿舍"
+		},
+		"70": {
+			"file": "cards/070.webp",
+			"source": "发展卡_002_松涧石坊.png",
+			"title": "松涧石坊"
+		},
+		"71": {
+			"file": "cards/071.webp",
+			"source": "发展卡_042_玄珠商栈.png",
+			"title": "玄珠商栈"
+		},
+		"72": {
+			"file": "cards/072.webp",
+			"source": "发展卡_013_碧潭拾珍.png",
+			"title": "碧潭拾珍"
+		},
+		"73": {
+			"file": "cards/073.webp",
+			"source": "发展卡_025_竹谷玉舍.png",
+			"title": "竹谷玉舍"
+		},
+		"74": {
+			"file": "cards/074.webp",
+			"source": "发展卡_057_琼华精舍.png",
+			"title": "琼华精舍"
+		},
+		"75": {
+			"file": "cards/075.webp",
+			"source": "发展卡_045_玄璧精舍.png",
+			"title": "玄璧精舍"
+		},
+		"76": {
+			"file": "cards/076.webp",
+			"source": "发展卡_038_赤岩幽藏.png",
+			"title": "赤岩幽藏"
+		},
+		"77": {
+			"file": "cards/077.webp",
+			"source": "发展卡_081_云上晶宫.png",
+			"title": "云上晶宫"
+		},
+		"78": {
+			"file": "cards/078.webp",
+			"source": "发展卡_056_白璧雅集.png",
+			"title": "白璧雅集"
+		},
+		"79": {
+			"file": "cards/079.webp",
+			"source": "发展卡_088_赤霄玉宇.png",
+			"title": "赤霄玉宇"
+		},
+		"80": {
+			"file": "cards/080.webp",
+			"source": "发展卡_071_丹阙墨藏.png",
+			"title": "丹阙墨藏"
+		},
+		"81": {
+			"file": "cards/081.webp",
+			"source": "发展卡_014_晴川蓝藏.png",
+			"title": "晴川蓝藏"
+		},
+		"82": {
+			"file": "cards/082.webp",
+			"source": "发展卡_049_水镜珍坊.png",
+			"title": "水镜珍坊"
+		},
+		"83": {
+			"file": "cards/083.webp",
+			"source": "发展卡_048_沧江宝行.png",
+			"title": "沧江宝行"
+		},
+		"84": {
+			"file": "cards/084.webp",
+			"source": "发展卡_028_翠溪小铺.png",
+			"title": "翠溪小铺"
+		},
+		"85": {
+			"file": "cards/085.webp",
+			"source": "发展卡_032_丹岩采赤.png",
+			"title": "丹岩采赤"
+		},
+		"86": {
+			"file": "cards/086.webp",
+			"source": "发展卡_022_雪洞晶藏.png",
+			"title": "雪洞晶藏"
+		},
+		"87": {
+			"file": "cards/087.webp",
+			"source": "发展卡_010_水榭蓝坊.png",
+			"title": "水榭蓝坊"
+		},
+		"88": {
+			"file": "cards/088.webp",
+			"source": "发展卡_089_丹阙宝坊.png",
+			"title": "丹阙宝坊"
+		},
+		"89": {
+			"file": "cards/089.webp",
+			"source": "发展卡_069_绛云精舍.png",
+			"title": "绛云精舍"
+		}
+	},
+	"nobles": {
+		"0": {
+			"file": "nobles/00.webp",
+			"source": "贵族_05_三彩堂主.png",
+			"title": "三彩堂主"
+		},
+		"1": {
+			"file": "nobles/01.webp",
+			"source": "贵族_09_文华太傅.png",
+			"title": "文华太傅"
+		},
+		"2": {
+			"file": "nobles/02.webp",
+			"source": "贵族_03_玄璧长公主.png",
+			"title": "玄璧长公主"
+		},
+		"3": {
+			"file": "nobles/03.webp",
+			"source": "贵族_00_丹青郡主.png",
+			"title": "丹青郡主"
+		},
+		"4": {
+			"file": "nobles/04.webp",
+			"source": "贵族_01_碧玉国公.png",
+			"title": "碧玉国公"
+		},
+		"5": {
+			"file": "nobles/05.webp",
+			"source": "贵族_02_清鉴大学士.png",
+			"title": "清鉴大学士"
+		},
+		"6": {
+			"file": "nobles/06.webp",
+			"source": "贵族_07_玉衡侯.png",
+			"title": "玉衡侯"
+		},
+		"7": {
+			"file": "nobles/07.webp",
+			"source": "贵族_06_云锦夫人.png",
+			"title": "云锦夫人"
+		},
+		"8": {
+			"file": "nobles/08.webp",
+			"source": "贵族_08_锦绣贵妃.png",
+			"title": "锦绣贵妃"
+		},
+		"9": {
+			"file": "nobles/09.webp",
+			"source": "贵族_04_绛阙亲王.png",
+			"title": "绛阙亲王"
+		}
+	}
+}

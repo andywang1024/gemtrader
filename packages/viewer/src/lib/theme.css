@@ -1,0 +1,322 @@
+:root {
+	/* Light theme is the default (the BGS wrapper only adds a `dark` class on
+	   <html> for dark mode; no class means light). The look follows the card art:
+	   rice paper, ink, blue-green landscape washes, vermilion seals and gilt edges. */
+	--bg: #efe6d2;
+	--bg-panel: #f8f1e1;
+	--bg-elevated: #fffaf0;
+	--line: #d6c6a2;
+	--text: #2b241c;
+	--text-dim: #7a6a52;
+	--gold: #a07a24;
+	--gold-soft: rgba(160, 122, 36, 0.4);
+	--vermilion: #b23a2a;
+	--jade: #2f6f68;
+	--frame: rgba(160, 122, 36, 0.45);
+	/* Key-pattern (回纹) corner brackets for the panel frames, one per corner. */
+	--corner-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cg fill='none' stroke='%23a07a24' stroke-opacity='0.75' stroke-width='1.3' transform='rotate(0 11 11)'%3E%3Cpath d='M.65 22V.65H22'/%3E%3Cpath d='M4.5 18V4.5H18'/%3E%3Cpath d='M8.5 15V8.5H15V13H11V11H13'/%3E%3C/g%3E%3C/svg%3E");
+	--corner-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cg fill='none' stroke='%23a07a24' stroke-opacity='0.75' stroke-width='1.3' transform='rotate(90 11 11)'%3E%3Cpath d='M.65 22V.65H22'/%3E%3Cpath d='M4.5 18V4.5H18'/%3E%3Cpath d='M8.5 15V8.5H15V13H11V11H13'/%3E%3C/g%3E%3C/svg%3E");
+	--corner-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cg fill='none' stroke='%23a07a24' stroke-opacity='0.75' stroke-width='1.3' transform='rotate(180 11 11)'%3E%3Cpath d='M.65 22V.65H22'/%3E%3Cpath d='M4.5 18V4.5H18'/%3E%3Cpath d='M8.5 15V8.5H15V13H11V11H13'/%3E%3C/g%3E%3C/svg%3E");
+	--corner-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cg fill='none' stroke='%23a07a24' stroke-opacity='0.75' stroke-width='1.3' transform='rotate(270 11 11)'%3E%3Cpath d='M.65 22V.65H22'/%3E%3Cpath d='M4.5 18V4.5H18'/%3E%3Cpath d='M8.5 15V8.5H15V13H11V11H13'/%3E%3C/g%3E%3C/svg%3E");
+	--noble-bg: linear-gradient(155deg, #f3ead3, #e7d9b8 60%, #dcc9a0);
+	--noble-text: #4a3a1a;
+	--banner-bg: linear-gradient(160deg, #f8eed6, #f0dfb8 65%, #e8d09c);
+	/* Ink-wash table: blue-green mountain washes along the bottom edge and a faint
+	   ink haze in the corners, over rice paper with a fine laid-paper grain. */
+	--bg-decor:
+		radial-gradient(70vmax 22vmax at 18% 104%, rgba(47, 111, 104, 0.3), transparent 70%),
+		radial-gradient(60vmax 26vmax at 62% 108%, rgba(58, 98, 120, 0.24), transparent 70%),
+		radial-gradient(50vmax 18vmax at 96% 102%, rgba(47, 111, 104, 0.26), transparent 70%),
+		radial-gradient(45vmax 35vmax at -6% -8%, rgba(43, 36, 28, 0.1), transparent 65%),
+		radial-gradient(40vmax 30vmax at 106% -6%, rgba(178, 58, 42, 0.08), transparent 65%),
+		repeating-linear-gradient(0deg, rgba(122, 106, 82, 0.018) 0 1px, transparent 1px 3px), var(--bg);
+	--gem-trace: rgba(43, 36, 28, 0.08);
+	--font-display: "STKaiti", "KaiTi", "Kaiti SC", "楷体", "BiauKai", serif;
+	--font-body: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "Microsoft YaHei", "PingFang SC", system-ui, serif;
+	--diamond: #e9edf2;
+	--sapphire: #2f6fd6;
+	--emerald: #2e9e5b;
+	--ruby: #d2403c;
+	--onyx: #30323a;
+	--radius: 6px;
+	--card-w: 88px;
+	--card-h: 132px;
+	--chip: 34px;
+	--chip-small: 24px;
+	--chip-mini: 18px;
+	--noble: 96px;
+}
+
+/* Dark theme: applied when the BGS wrapper sets <html class="dark">. */
+html.dark {
+	--bg: #16130f;
+	--bg-panel: #221d16;
+	--bg-elevated: #2b251c;
+	--line: #3d3426;
+	--text: #ece2cc;
+	--text-dim: #a5967a;
+	--gold: #d4af37;
+	--gold-soft: rgba(212, 175, 55, 0.35);
+	--vermilion: #d0533e;
+	--jade: #5fa39a;
+	--frame: rgba(212, 175, 55, 0.35);
+	--corner-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.6' stroke-width='1.3' transform='rotate(0 11 11)'%3E%3Cpath d='M.65 22V.65H22'/%3E%3Cpath d='M4.5 18V4.5H18'/%3E%3Cpath d='M8.5 15V8.5H15V13H11V11H13'/%3E%3C/g%3E%3C/svg%3E");
+	--corner-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.6' stroke-width='1.3' transform='rotate(90 11 11)'%3E%3Cpath d='M.65 22V.65H22'/%3E%3Cpath d='M4.5 18V4.5H18'/%3E%3Cpath d='M8.5 15V8.5H15V13H11V11H13'/%3E%3C/g%3E%3C/svg%3E");
+	--corner-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.6' stroke-width='1.3' transform='rotate(180 11 11)'%3E%3Cpath d='M.65 22V.65H22'/%3E%3Cpath d='M4.5 18V4.5H18'/%3E%3Cpath d='M8.5 15V8.5H15V13H11V11H13'/%3E%3C/g%3E%3C/svg%3E");
+	--corner-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.6' stroke-width='1.3' transform='rotate(270 11 11)'%3E%3Cpath d='M.65 22V.65H22'/%3E%3Cpath d='M4.5 18V4.5H18'/%3E%3Cpath d='M8.5 15V8.5H15V13H11V11H13'/%3E%3C/g%3E%3C/svg%3E");
+	--noble-bg: linear-gradient(155deg, #3a2f1d, #2a2114 60%, #1d170c);
+	--noble-text: #ece2cc;
+	--banner-bg: linear-gradient(160deg, #2e2516, #211a0e);
+	/* Night ink: the same mountain washes, dimmer, with a dark vignette. */
+	--bg-decor:
+		radial-gradient(120vmax 90vmax at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.5) 100%),
+		radial-gradient(70vmax 22vmax at 18% 104%, rgba(47, 111, 104, 0.28), transparent 70%),
+		radial-gradient(60vmax 26vmax at 62% 108%, rgba(58, 98, 120, 0.22), transparent 70%),
+		radial-gradient(50vmax 18vmax at 96% 102%, rgba(47, 111, 104, 0.24), transparent 70%),
+		radial-gradient(40vmax 30vmax at 106% -6%, rgba(208, 83, 62, 0.1), transparent 65%), var(--bg);
+	--gem-trace: rgba(236, 226, 204, 0.07);
+}
+
+/* Slightly larger pieces on large screens (the two-column layout fills the
+   width; this just keeps the cards from feeling small on a big monitor). */
+@media (min-width: 1500px) {
+	:root {
+		--card-w: 96px;
+		--card-h: 144px;
+		--chip: 38px;
+		--chip-small: 27px;
+		--chip-mini: 20px;
+		--noble: 104px;
+	}
+}
+
+/* Scale the whole board down on narrow screens so tier rows fit without
+   flex-shrink squashing cards into tall slivers. */
+@media (max-width: 720px) {
+	:root {
+		--card-w: 68px;
+		--card-h: 102px;
+		--chip: 30px;
+		--chip-small: 21px;
+		--chip-mini: 16px;
+		--noble: 76px;
+	}
+}
+@media (max-width: 430px) {
+	:root {
+		--card-w: 58px;
+		--card-h: 87px;
+		--chip: 28px;
+		--chip-small: 19px;
+		--chip-mini: 15px;
+		--noble: 64px;
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+
+/* The jewel-tone glows + base color live on <html>, full-viewport and fixed.
+   The gem watermarks are a separate inline SVG layer (GemField.svelte), not a
+   CSS background — background-image can only tile, which made the gems overlap
+   in a rigid grid.
+   `:root:root` and not plain `html` on purpose: the BGS iframe shell injects
+   `<style>html.dark { background: #030712 }</style>` (anti-flash) after the
+   viewer stylesheet, so at equal specificity it would win in dark mode and wipe
+   out the decor. The doubled `:root` outranks `html.dark`. */
+:root:root {
+	background: var(--bg-decor);
+	background-attachment: fixed;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	color: var(--text);
+	font-family: var(--font-body);
+	font-size: 14px;
+	line-height: 1.45;
+}
+
+#app {
+	min-height: 100vh;
+}
+
+button {
+	font: inherit;
+	cursor: pointer;
+	border: 1px solid var(--line);
+	background: var(--bg-elevated);
+	color: var(--text);
+	border-radius: 4px;
+	padding: 6px 14px;
+	transition:
+		background 0.15s ease,
+		border-color 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+	border-color: var(--gold);
+}
+
+button:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.gem-diamond {
+	--gem: var(--diamond);
+	--gem-text: #1a1c22;
+}
+.gem-sapphire {
+	--gem: var(--sapphire);
+	--gem-text: #fff;
+}
+.gem-emerald {
+	--gem: var(--emerald);
+	--gem-text: #fff;
+}
+.gem-ruby {
+	--gem: var(--ruby);
+	--gem-text: #fff;
+}
+.gem-onyx {
+	--gem: var(--onyx);
+	--gem-text: #e8e6e0;
+}
+.gem-gold {
+	--gem: var(--gold);
+	--gem-text: #1a1c22;
+}
+
+.chip {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--chip);
+	height: var(--chip);
+	border-radius: 50%;
+	background: radial-gradient(
+		circle at 32% 30%,
+		color-mix(in srgb, var(--gem) 82%, #fff),
+		var(--gem) 60%,
+		color-mix(in srgb, var(--gem) 70%, #000)
+	);
+	color: var(--gem-text);
+	font-weight: 700;
+	border: 2px solid color-mix(in srgb, var(--gem) 55%, #000);
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+	user-select: none;
+	transition:
+		transform 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.chip.small {
+	width: var(--chip-small);
+	height: var(--chip-small);
+	font-size: 11px;
+	border-width: 1.5px;
+}
+
+.chip.mini {
+	width: var(--chip-mini);
+	height: var(--chip-mini);
+	font-size: 10px;
+	border-width: 1px;
+	box-shadow: none;
+}
+
+.chip.clickable {
+	cursor: pointer;
+	animation: chipPulse 2s ease-in-out infinite;
+}
+
+.chip.clickable:hover {
+	transform: translateY(-3px) scale(1.08);
+	box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+	animation: none;
+}
+
+@keyframes chipPulse {
+	0%,
+	100% {
+		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+	}
+	50% {
+		box-shadow:
+			0 2px 5px rgba(0, 0, 0, 0.45),
+			0 0 8px 2px rgba(212, 175, 55, 0.45);
+	}
+}
+
+.chip.selected {
+	outline: 3px solid var(--gold);
+	outline-offset: 2px;
+}
+
+.chip.empty {
+	opacity: 0.25;
+}
+
+@keyframes glowPulse {
+	0%,
+	100% {
+		box-shadow:
+			0 0 0 2px var(--gold-soft),
+			0 4px 10px rgba(0, 0, 0, 0.4);
+	}
+	50% {
+		box-shadow:
+			0 0 0 4px var(--gold),
+			0 4px 14px rgba(212, 175, 55, 0.35);
+	}
+}
+
+/* Chinese-style finish shared by the side panels: a gilt hairline frame inset
+   from the border, like the mounting around a hanging scroll, with key-pattern
+   (回纹) brackets in the corners. Drawn on a pseudo-element under the content so
+   it survives each panel's own box-shadow states (current player, active bank). */
+.bank,
+.actionbar,
+.coach,
+.feed,
+.panel,
+.banner {
+	position: relative;
+	isolation: isolate;
+}
+.bank::before,
+.actionbar::before,
+.coach::before,
+.feed::before,
+.panel::before,
+.banner::before {
+	content: "";
+	position: absolute;
+	inset: 4px;
+	z-index: -1;
+	pointer-events: none;
+	border: 1px solid var(--frame);
+	background:
+		var(--corner-tl) top -1px left -1px / 22px no-repeat,
+		var(--corner-tr) top -1px right -1px / 22px no-repeat,
+		var(--corner-br) bottom -1px right -1px / 22px no-repeat,
+		var(--corner-bl) bottom -1px left -1px / 22px no-repeat;
+}
+
+/* Primary actions read as a vermilion seal stamp. */
+button.confirm:not(:disabled),
+.lobby-start:not(:disabled) {
+	background: var(--vermilion);
+	border-color: color-mix(in srgb, var(--vermilion) 70%, #000);
+	color: #fff8ec;
+	font-family: var(--font-display);
+	letter-spacing: 0.1em;
+}
+button.confirm:not(:disabled):hover,
+.lobby-start:not(:disabled):hover {
+	background: color-mix(in srgb, var(--vermilion) 88%, #000);
+	border-color: var(--gold);
+}

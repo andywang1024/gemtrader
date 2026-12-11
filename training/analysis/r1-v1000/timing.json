@@ -1,0 +1,12 @@
+{
+  "champion": "r1 \u7b2c 1000 \u7248",
+  "engine": "engine-rs + GPU",
+  "ablateGamesPerRule": 2000,
+  "decisionGames": 2000,
+  "ablate-strong": 534.603569984436,
+  "ablate-casual": 554.1061491966248,
+  "decisions-strong": 81.09397006034851,
+  "decisions-casual": 86.00131559371948,
+  "report": 10.45541000366211,
+  "total": 1266.2607765197754
+}

@@ -1,0 +1,50 @@
+{
+	"name": "gemtrader-engine",
+	"private": true,
+	"version": "0.1.1",
+	"description": "GemTrader rules engine, AI (MCTS + policy/value network) and coach",
+	"license": "SEE LICENSE IN LICENSE.md",
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"main": "dist/index.js",
+	"types": "dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./coach": {
+			"types": "./dist/src/coach.d.ts",
+			"default": "./dist/src/coach.js"
+		},
+		"./wrapper": {
+			"types": "./dist/wrapper.d.ts",
+			"default": "./dist/wrapper.js"
+		},
+		"./wrapper.js": {
+			"types": "./dist/wrapper.d.ts",
+			"default": "./dist/wrapper.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"prepack": "pnpm build",
+		"prepublishOnly": "pnpm build",
+		"tsc": "tsc --noEmit",
+		"test": "tsc -p tsconfig.test.json && node --test \"dist-test/src/*.spec.js\" \"dist-test/src/bot/*.spec.js\""
+	},
+	"dependencies": {
+		"seedrandom": "3.0.5"
+	},
+	"devDependencies": {
+		"@types/node": "24.10.1",
+		"@types/seedrandom": "3.0.8",
+		"typescript": "5.9.3"
+	},
+	"engines": {
+		"node": ">=24"
+	}
+}

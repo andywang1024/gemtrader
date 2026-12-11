@@ -1,0 +1,454 @@
+=== attempt 1 Wed Oct 28 12:48:44     2026 ===
+$ training\.venv\Scripts\python.exe training\train.py --data runs\main\data\it045 runs\main\data\it046 runs\main\data\it047 runs\main\data\it048 runs\main\data\it049 runs\main\data\it050 runs\main\data\it051 runs\main\data\it052 --out runs\v2\weights\it000.json --epochs 6 --hidden 512,512,256
+824790 samples, device cuda
+before: policy 4.4979 value 1.3866
+step 918/4591 train policy 2.4833 value 1.2097
+step 1836/4591 train policy 2.3232 value 1.1755
+step 2754/4591 train policy 2.2712 value 1.1413
+step 3672/4591 train policy 2.2487 value 1.1578
+step 4590/4591 train policy 2.2460 value 1.1009
+after: policy 2.2657 value 1.1273 (10s)
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it000.json mcts-h:200 mcts-h:200 mcts-h:200
+300 games, 4 players, 116.2s
+avg moves 105.0, avg game 6020ms
+mcts-nn:200:runs\v2\weights\it000.json   win share per seat 78.3% +- 4.7
+mcts-h:200                               win share per seat 8.0% +- 3.1
+mcts-h:200                               win share per seat 5.3% +- 2.5
+mcts-h:200                               win share per seat 8.3% +- 3.1
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it000.json mcts-nn:200:runs\main\weights\it044.json mcts-nn:200:runs\main\weights\it044.json mcts-nn:200:runs\main\weights\it044.json
+300 games, 4 players, 197.3s
+avg moves 103.7, avg game 10301ms
+mcts-nn:200:runs\v2\weights\it000.json   win share per seat 19.2% +- 4.5
+mcts-nn:200:runs\main\weights\it044.json win share per seat 29.8% +- 5.2
+mcts-nn:200:runs\main\weights\it044.json win share per seat 22.2% +- 4.7
+mcts-nn:200:runs\main\weights\it044.json win share per seat 28.8% +- 5.1
+
+$ training\.venv\Scripts\python.exe training\report.py --run runs\v2 --players 4 --out 学习日志-第二阶段.md
+wrote 学习日志-第二阶段.md
+
+$ node packages\engine\dist-tools\tools\selfplay.js nn:runs\v2\weights\it000.json 2000 runs\v2\data\it001 300 50 0.5 1000000 0,0,1 0.3 nn:runs\main\weights\it044.json
+2000 games, 209567 moves, 95984 samples in 2052.2s
+
+$ training\.venv\Scripts\python.exe training\train.py --data runs\main\data\it046 runs\main\data\it047 runs\main\data\it048 runs\main\data\it049 runs\main\data\it050 runs\main\data\it051 runs\main\data\it052 runs\v2\data\it001 --out runs\v2\weights\it001.json --epochs 2 --hidden 512,512,256 --init runs\v2\weights\it000.json
+817367 samples, device cuda
+before: policy 2.2548 value 1.1089
+step 303/1516 train policy 2.2780 value 1.1341
+step 606/1516 train policy 2.2738 value 1.1331
+step 909/1516 train policy 2.2399 value 1.0674
+step 1212/1516 train policy 2.3157 value 1.0760
+step 1515/1516 train policy 2.2346 value 1.0880
+after: policy 2.2507 value 1.0965 (3s)
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it001.json mcts-nn:200:runs\main\weights\it044.json mcts-nn:200:runs\main\weights\it044.json mcts-nn:200:runs\main\weights\it044.json
+300 games, 4 players, 192.3s
+avg moves 104.0, avg game 9979ms
+mcts-nn:200:runs\v2\weights\it001.json   win share per seat 24.5% +- 4.9
+mcts-nn:200:runs\main\weights\it044.json win share per seat 24.0% +- 4.8
+mcts-nn:200:runs\main\weights\it044.json win share per seat 26.3% +- 5.0
+mcts-nn:200:runs\main\weights\it044.json win share per seat 25.2% +- 4.9
+
+$ training\.venv\Scripts\python.exe training\report.py --run runs\v2 --players 4 --out 学习日志-第二阶段.md
+wrote 学习日志-第二阶段.md
+
+$ node packages\engine\dist-tools\tools\selfplay.js nn:runs\v2\weights\it001.json 2000 runs\v2\data\it002 300 50 0.5 2000000 0,0,1 0.3 nn:runs\main\weights\it044.json
+2000 games, 209042 moves, 96223 samples in 1985.4s
+
+$ training\.venv\Scripts\python.exe training\train.py --data runs\main\data\it047 runs\main\data\it048 runs\main\data\it049 runs\main\data\it050 runs\main\data\it051 runs\main\data\it052 runs\v2\data\it001 runs\v2\data\it002 --out runs\v2\weights\it002.json --epochs 2 --hidden 512,512,256 --init runs\v2\weights\it001.json
+810714 samples, device cuda
+before: policy 2.2443 value 1.0827
+step 300/1504 train policy 2.3356 value 1.1453
+step 600/1504 train policy 2.2539 value 1.1007
+step 900/1504 train policy 2.2501 value 1.0520
+step 1200/1504 train policy 2.2213 value 1.0852
+step 1500/1504 train policy 2.2385 value 1.0164
+after: policy 2.2415 value 1.0740 (3s)
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it002.json mcts-nn:200:runs\main\weights\it044.json mcts-nn:200:runs\main\weights\it044.json mcts-nn:200:runs\main\weights\it044.json
+300 games, 4 players, 190.5s
+avg moves 105.0, avg game 9931ms
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 31.3% +- 5.2
+mcts-nn:200:runs\main\weights\it044.json win share per seat 22.3% +- 4.7
+mcts-nn:200:runs\main\weights\it044.json win share per seat 24.2% +- 4.8
+mcts-nn:200:runs\main\weights\it044.json win share per seat 22.2% +- 4.7
+
+$ training\.venv\Scripts\python.exe training\export_weights.py runs\v2\weights\it002.json
+wrote packages\engine\src\bot\weights.ts (2034 KiB) from runs\v2\weights\it002.json
+
+$ npx tsc -p tsconfig.build.json
+
+$ training\.venv\Scripts\python.exe training\report.py --run runs\v2 --players 4 --out 学习日志-第二阶段.md
+wrote 学习日志-第二阶段.md
+
+$ node packages\engine\dist-tools\tools\selfplay.js nn:runs\v2\weights\it002.json 2000 runs\v2\data\it003 300 50 0.5 3000000 0,0,1 0.3 nn:runs\main\weights\it044.json
+2000 games, 208912 moves, 96321 samples in 1935.7s
+
+$ training\.venv\Scripts\python.exe training\train.py --data runs\main\data\it048 runs\main\data\it049 runs\main\data\it050 runs\main\data\it051 runs\main\data\it052 runs\v2\data\it001 runs\v2\data\it002 runs\v2\data\it003 --out runs\v2\weights\it003.json --epochs 2 --hidden 512,512,256 --init runs\v2\weights\it002.json
+803863 samples, device cuda
+before: policy 2.2427 value 1.0646
+step 298/1491 train policy 2.2836 value 1.0730
+step 596/1491 train policy 2.2521 value 1.0857
+step 894/1491 train policy 2.2613 value 1.0285
+step 1192/1491 train policy 2.2301 value 1.0607
+step 1490/1491 train policy 2.2330 value 1.0297
+after: policy 2.2419 value 1.0602 (3s)
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it003.json mcts-nn:200:runs\v2\weights\it002.json mcts-nn:200:runs\v2\weights\it002.json mcts-nn:200:runs\v2\weights\it002.json
+300 games, 4 players, 346.2s
+avg moves 104.6, avg game 17982ms
+mcts-nn:200:runs\v2\weights\it003.json   win share per seat 27.5% +- 5.1
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 22.8% +- 4.8
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 28.2% +- 5.1
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 21.5% +- 4.6
+
+$ training\.venv\Scripts\python.exe training\report.py --run runs\v2 --players 4 --out 学习日志-第二阶段.md
+wrote 学习日志-第二阶段.md
+
+$ node packages\engine\dist-tools\tools\selfplay.js nn:runs\v2\weights\it003.json 2000 runs\v2\data\it004 300 50 0.5 4000000 0,0,1 0.3 nn:runs\main\weights\it044.json;nn:runs\v2\weights\it002.json
+2000 games, 208704 moves, 94896 samples in 1971.8s
+
+$ training\.venv\Scripts\python.exe training\train.py --data runs\main\data\it049 runs\main\data\it050 runs\main\data\it051 runs\main\data\it052 runs\v2\data\it001 runs\v2\data\it002 runs\v2\data\it003 runs\v2\data\it004 --out runs\v2\weights\it004.json --epochs 2 --hidden 512,512,256 --init runs\v2\weights\it003.json
+795527 samples, device cuda
+before: policy 2.2373 value 1.0524
+step 295/1476 train policy 2.2898 value 1.0627
+step 590/1476 train policy 2.2610 value 1.0494
+step 885/1476 train policy 2.2139 value 1.0184
+step 1180/1476 train policy 2.2153 value 1.0177
+step 1475/1476 train policy 2.2307 value 1.0001
+after: policy 2.2358 value 1.0493 (3s)
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it004.json mcts-nn:200:runs\v2\weights\it002.json mcts-nn:200:runs\v2\weights\it002.json mcts-nn:200:runs\v2\weights\it002.json
+300 games, 4 players, 344.4s
+avg moves 104.4, avg game 17937ms
+mcts-nn:200:runs\v2\weights\it004.json   win share per seat 25.0% +- 4.9
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 24.0% +- 4.8
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 25.2% +- 4.9
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 25.8% +- 5.0
+
+$ training\.venv\Scripts\python.exe training\report.py --run runs\v2 --players 4 --out 学习日志-第二阶段.md
+wrote 学习日志-第二阶段.md
+
+$ node packages\engine\dist-tools\tools\selfplay.js nn:runs\v2\weights\it004.json 2000 runs\v2\data\it005 300 50 0.5 5000000 0,0,1 0.3 nn:runs\main\weights\it044.json;nn:runs\v2\weights\it002.json
+2000 games, 208464 moves, 95685 samples in 1933.6s
+
+$ training\.venv\Scripts\python.exe training\train.py --data runs\main\data\it050 runs\main\data\it051 runs\main\data\it052 runs\v2\data\it001 runs\v2\data\it002 runs\v2\data\it003 runs\v2\data\it004 runs\v2\data\it005 --out runs\v2\weights\it005.json --epochs 2 --hidden 512,512,256 --init runs\v2\weights\it004.json
+788557 samples, device cuda
+before: policy 2.2223 value 1.0457
+step 292/1463 train policy 2.2097 value 1.0659
+step 584/1463 train policy 2.2506 value 1.0538
+step 876/1463 train policy 2.2096 value 1.0042
+step 1168/1463 train policy 2.2201 value 1.0058
+step 1460/1463 train policy 2.2408 value 0.9600
+after: policy 2.2242 value 1.0440 (3s)
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it005.json mcts-h:200 mcts-h:200 mcts-h:200
+300 games, 4 players, 112.5s
+avg moves 105.9, avg game 5658ms
+mcts-nn:200:runs\v2\weights\it005.json   win share per seat 82.2% +- 4.3
+mcts-h:200                               win share per seat 6.0% +- 2.7
+mcts-h:200                               win share per seat 5.2% +- 2.5
+mcts-h:200                               win share per seat 6.7% +- 2.8
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it005.json mcts-nn:200:runs\v2\weights\it002.json mcts-nn:200:runs\v2\weights\it002.json mcts-nn:200:runs\v2\weights\it002.json
+300 games, 4 players, 351.1s
+avg moves 104.4, avg game 18182ms
+mcts-nn:200:runs\v2\weights\it005.json   win share per seat 26.0% +- 5.0
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 22.7% +- 4.7
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 24.0% +- 4.8
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 27.3% +- 5.0
+
+$ training\.venv\Scripts\python.exe training\report.py --run runs\v2 --players 4 --out 学习日志-第二阶段.md
+wrote 学习日志-第二阶段.md
+
+$ node packages\engine\dist-tools\tools\selfplay.js nn:runs\v2\weights\it005.json 2000 runs\v2\data\it006 300 50 0.5 6000000 0,0,1 0.3 nn:runs\main\weights\it044.json;nn:runs\v2\weights\it002.json
+2000 games, 208915 moves, 95489 samples in 1887.8s
+
+$ training\.venv\Scripts\python.exe training\train.py --data runs\main\data\it051 runs\main\data\it052 runs\v2\data\it001 runs\v2\data\it002 runs\v2\data\it003 runs\v2\data\it004 runs\v2\data\it005 runs\v2\data\it006 --out runs\v2\weights\it006.json --epochs 2 --hidden 512,512,256 --init runs\v2\weights\it005.json
+780998 samples, device cuda
+before: policy 2.2099 value 1.0377
+step 289/1449 train policy 2.2415 value 1.0532
+step 578/1449 train policy 2.2108 value 1.0305
+step 867/1449 train policy 2.2239 value 1.0160
+step 1156/1449 train policy 2.2417 value 0.9817
+step 1445/1449 train policy 2.2434 value 1.0219
+after: policy 2.2140 value 1.0360 (3s)
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it006.json mcts-nn:200:runs\v2\weights\it002.json mcts-nn:200:runs\v2\weights\it002.json mcts-nn:200:runs\v2\weights\it002.json
+300 games, 4 players, 343.2s
+avg moves 104.7, avg game 17936ms
+mcts-nn:200:runs\v2\weights\it006.json   win share per seat 27.0% +- 5.0
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 23.7% +- 4.8
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 24.0% +- 4.8
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 25.3% +- 4.9
+
+$ training\.venv\Scripts\python.exe training\report.py --run runs\v2 --players 4 --out 学习日志-第二阶段.md
+wrote 学习日志-第二阶段.md
+
+$ node packages\engine\dist-tools\tools\selfplay.js nn:runs\v2\weights\it006.json 2000 runs\v2\data\it007 300 50 0.5 7000000 0,0,1 0.3 nn:runs\main\weights\it044.json;nn:runs\v2\weights\it002.json
+2000 games, 208912 moves, 96231 samples in 1864.1s
+
+$ training\.venv\Scripts\python.exe training\train.py --data runs\main\data\it052 runs\v2\data\it001 runs\v2\data\it002 runs\v2\data\it003 runs\v2\data\it004 runs\v2\data\it005 runs\v2\data\it006 runs\v2\data\it007 --out runs\v2\weights\it007.json --epochs 2 --hidden 512,512,256 --init runs\v2\weights\it006.json
+773908 samples, device cuda
+before: policy 2.2102 value 1.0323
+step 287/1435 train policy 2.2675 value 1.0366
+step 574/1435 train policy 2.2712 value 1.0369
+step 861/1435 train policy 2.2065 value 1.0112
+step 1148/1435 train policy 2.2451 value 0.9877
+step 1435/1435 train policy 2.1881 value 0.9997
+after: policy 2.2144 value 1.0305 (3s)
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it007.json mcts-nn:200:runs\v2\weights\it002.json mcts-nn:200:runs\v2\weights\it002.json mcts-nn:200:runs\v2\weights\it002.json
+300 games, 4 players, 347.6s
+avg moves 105.3, avg game 17986ms
+mcts-nn:200:runs\v2\weights\it007.json   win share per seat 27.8% +- 5.1
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 27.2% +- 5.0
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 19.2% +- 4.5
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 25.8% +- 5.0
+
+$ training\.venv\Scripts\python.exe training\report.py --run runs\v2 --players 4 --out 学习日志-第二阶段.md
+wrote 学习日志-第二阶段.md
+
+$ node packages\engine\dist-tools\tools\selfplay.js nn:runs\v2\weights\it007.json 2000 runs\v2\data\it008 300 50 0.5 8000000 0,0,1 0.3 nn:runs\main\weights\it044.json;nn:runs\v2\weights\it002.json
+2000 games, 209056 moves, 95765 samples in 1832.1s
+
+$ training\.venv\Scripts\python.exe training\train.py --data runs\v2\data\it001 runs\v2\data\it002 runs\v2\data\it003 runs\v2\data\it004 runs\v2\data\it005 runs\v2\data\it006 runs\v2\data\it007 runs\v2\data\it008 --out runs\v2\weights\it008.json --epochs 2 --hidden 512,512,256 --init runs\v2\weights\it007.json
+766594 samples, device cuda
+before: policy 2.2070 value 1.0250
+step 284/1422 train policy 2.2020 value 1.0835
+step 568/1422 train policy 2.2377 value 1.0520
+step 852/1422 train policy 2.2027 value 1.0180
+step 1136/1422 train policy 2.2124 value 0.9513
+step 1420/1422 train policy 2.1944 value 0.9665
+after: policy 2.2118 value 1.0209 (3s)
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it008.json mcts-nn:200:runs\v2\weights\it002.json mcts-nn:200:runs\v2\weights\it002.json mcts-nn:200:runs\v2\weights\it002.json
+300 games, 4 players, 339.4s
+avg moves 104.5, avg game 17639ms
+mcts-nn:200:runs\v2\weights\it008.json   win share per seat 28.8% +- 5.1
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 21.8% +- 4.7
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 28.3% +- 5.1
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 21.0% +- 4.6
+
+$ training\.venv\Scripts\python.exe training\report.py --run runs\v2 --players 4 --out 学习日志-第二阶段.md
+wrote 学习日志-第二阶段.md
+
+$ node packages\engine\dist-tools\tools\selfplay.js nn:runs\v2\weights\it008.json 2000 runs\v2\data\it009 300 50 0.5 9000000 0,0,1 0.3 nn:runs\main\weights\it044.json;nn:runs\v2\weights\it002.json
+2000 games, 208817 moves, 95523 samples in 1824.1s
+
+$ training\.venv\Scripts\python.exe training\train.py --data runs\v2\data\it002 runs\v2\data\it003 runs\v2\data\it004 runs\v2\data\it005 runs\v2\data\it006 runs\v2\data\it007 runs\v2\data\it008 runs\v2\data\it009 --out runs\v2\weights\it009.json --epochs 2 --hidden 512,512,256 --init runs\v2\weights\it008.json
+766133 samples, device cuda
+before: policy 2.1945 value 1.0224
+step 284/1421 train policy 2.2342 value 1.0761
+step 568/1421 train policy 2.1872 value 1.0584
+step 852/1421 train policy 2.1899 value 0.9857
+step 1136/1421 train policy 2.1896 value 0.9939
+step 1420/1421 train policy 2.2212 value 0.9901
+after: policy 2.1993 value 1.0203 (3s)
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it009.json mcts-nn:200:runs\v2\weights\it002.json mcts-nn:200:runs\v2\weights\it002.json mcts-nn:200:runs\v2\weights\it002.json
+300 games, 4 players, 343.6s
+avg moves 104.8, avg game 17906ms
+mcts-nn:200:runs\v2\weights\it009.json   win share per seat 28.2% +- 5.1
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 22.3% +- 4.7
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 24.7% +- 4.9
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 24.8% +- 4.9
+
+$ training\.venv\Scripts\python.exe training\report.py --run runs\v2 --players 4 --out 学习日志-第二阶段.md
+wrote 学习日志-第二阶段.md
+
+$ node packages\engine\dist-tools\tools\selfplay.js nn:runs\v2\weights\it009.json 2000 runs\v2\data\it010 300 50 0.5 10000000 0,0,1 0.3 nn:runs\main\weights\it044.json;nn:runs\v2\weights\it002.json
+2000 games, 208866 moves, 95760 samples in 1803.8s
+
+$ training\.venv\Scripts\python.exe training\train.py --data runs\v2\data\it003 runs\v2\data\it004 runs\v2\data\it005 runs\v2\data\it006 runs\v2\data\it007 runs\v2\data\it008 runs\v2\data\it009 runs\v2\data\it010 --out runs\v2\weights\it010.json --epochs 2 --hidden 512,512,256 --init runs\v2\weights\it009.json
+765670 samples, device cuda
+before: policy 2.1820 value 1.0151
+step 284/1420 train policy 2.1999 value 1.0614
+step 568/1420 train policy 2.1853 value 1.0314
+step 852/1420 train policy 2.1732 value 1.0234
+step 1136/1420 train policy 2.2121 value 0.9254
+step 1420/1420 train policy 2.1616 value 0.9832
+after: policy 2.1869 value 1.0134 (3s)
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it010.json mcts-h:200 mcts-h:200 mcts-h:200
+300 games, 4 players, 96.1s
+avg moves 105.5, avg game 5009ms
+mcts-nn:200:runs\v2\weights\it010.json   win share per seat 78.5% +- 4.6
+mcts-h:200                               win share per seat 7.7% +- 3.0
+mcts-h:200                               win share per seat 7.7% +- 3.0
+mcts-h:200                               win share per seat 6.2% +- 2.7
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it010.json mcts-nn:200:runs\v2\weights\it002.json mcts-nn:200:runs\v2\weights\it002.json mcts-nn:200:runs\v2\weights\it002.json
+300 games, 4 players, 339.5s
+avg moves 105.1, avg game 17645ms
+mcts-nn:200:runs\v2\weights\it010.json   win share per seat 33.3% +- 5.3
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 20.5% +- 4.6
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 25.0% +- 4.9
+mcts-nn:200:runs\v2\weights\it002.json   win share per seat 21.2% +- 4.6
+
+$ training\.venv\Scripts\python.exe training\export_weights.py runs\v2\weights\it010.json
+wrote packages\engine\src\bot\weights.ts (2034 KiB) from runs\v2\weights\it010.json
+
+$ npx tsc -p tsconfig.build.json
+
+$ training\.venv\Scripts\python.exe training\report.py --run runs\v2 --players 4 --out 学习日志-第二阶段.md
+wrote 学习日志-第二阶段.md
+
+$ node packages\engine\dist-tools\tools\selfplay.js nn:runs\v2\weights\it010.json 2000 runs\v2\data\it011 300 50 0.5 11000000 0,0,1 0.3 nn:runs\main\weights\it044.json;nn:runs\v2\weights\it002.json
+2000 games, 208841 moves, 96114 samples in 1771.6s
+
+$ training\.venv\Scripts\python.exe training\train.py --data runs\v2\data\it004 runs\v2\data\it005 runs\v2\data\it006 runs\v2\data\it007 runs\v2\data\it008 runs\v2\data\it009 runs\v2\data\it010 runs\v2\data\it011 --out runs\v2\weights\it011.json --epochs 2 --hidden 512,512,256 --init runs\v2\weights\it010.json
+765463 samples, device cuda
+before: policy 2.1772 value 1.0150
+step 284/1420 train policy 2.2051 value 1.0799
+step 568/1420 train policy 2.2088 value 1.0181
+step 852/1420 train policy 2.1862 value 0.9934
+step 1136/1420 train policy 2.1528 value 0.9465
+step 1420/1420 train policy 2.1837 value 0.9720
+after: policy 2.1822 value 1.0137 (2s)
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it011.json mcts-nn:200:runs\v2\weights\it010.json mcts-nn:200:runs\v2\weights\it010.json mcts-nn:200:runs\v2\weights\it010.json
+300 games, 4 players, 303.8s
+avg moves 103.8, avg game 15800ms
+mcts-nn:200:runs\v2\weights\it011.json   win share per seat 23.5% +- 4.8
+mcts-nn:200:runs\v2\weights\it010.json   win share per seat 27.7% +- 5.1
+mcts-nn:200:runs\v2\weights\it010.json   win share per seat 25.3% +- 4.9
+mcts-nn:200:runs\v2\weights\it010.json   win share per seat 23.5% +- 4.8
+
+$ training\.venv\Scripts\python.exe training\report.py --run runs\v2 --players 4 --out 学习日志-第二阶段.md
+wrote 学习日志-第二阶段.md
+
+$ node packages\engine\dist-tools\tools\selfplay.js nn:runs\v2\weights\it011.json 2000 runs\v2\data\it012 300 50 0.5 12000000 0,0,1 0.3 nn:runs\main\weights\it044.json;nn:runs\v2\weights\it002.json;nn:runs\v2\weights\it010.json
+2000 games, 208944 moves, 96248 samples in 1765.2s
+
+$ training\.venv\Scripts\python.exe training\train.py --data runs\v2\data\it005 runs\v2\data\it006 runs\v2\data\it007 runs\v2\data\it008 runs\v2\data\it009 runs\v2\data\it010 runs\v2\data\it011 runs\v2\data\it012 --out runs\v2\weights\it012.json --epochs 2 --hidden 512,512,256 --init runs\v2\weights\it011.json
+766815 samples, device cuda
+before: policy 2.1807 value 1.0115
+step 284/1422 train policy 2.1508 value 1.0233
+step 568/1422 train policy 2.1942 value 1.0434
+step 852/1422 train policy 2.1666 value 0.9826
+step 1136/1422 train policy 2.1699 value 0.9888
+step 1420/1422 train policy 2.1849 value 0.9697
+after: policy 2.1863 value 1.0108 (3s)
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it012.json mcts-nn:200:runs\v2\weights\it010.json mcts-nn:200:runs\v2\weights\it010.json mcts-nn:200:runs\v2\weights\it010.json
+300 games, 4 players, 306.1s
+avg moves 104.2, avg game 15829ms
+mcts-nn:200:runs\v2\weights\it012.json   win share per seat 26.7% +- 5.0
+mcts-nn:200:runs\v2\weights\it010.json   win share per seat 24.2% +- 4.8
+mcts-nn:200:runs\v2\weights\it010.json   win share per seat 24.3% +- 4.9
+mcts-nn:200:runs\v2\weights\it010.json   win share per seat 24.8% +- 4.9
+
+$ training\.venv\Scripts\python.exe training\report.py --run runs\v2 --players 4 --out 学习日志-第二阶段.md
+wrote 学习日志-第二阶段.md
+
+$ node packages\engine\dist-tools\tools\selfplay.js nn:runs\v2\weights\it012.json 2000 runs\v2\data\it013 300 50 0.5 13000000 0,0,1 0.3 nn:runs\main\weights\it044.json;nn:runs\v2\weights\it002.json;nn:runs\v2\weights\it010.json
+2000 games, 209011 moves, 95886 samples in 1797.5s
+
+$ training\.venv\Scripts\python.exe training\train.py --data runs\v2\data\it006 runs\v2\data\it007 runs\v2\data\it008 runs\v2\data\it009 runs\v2\data\it010 runs\v2\data\it011 runs\v2\data\it012 runs\v2\data\it013 --out runs\v2\weights\it013.json --epochs 2 --hidden 512,512,256 --init runs\v2\weights\it012.json
+767016 samples, device cuda
+before: policy 2.1761 value 1.0095
+step 284/1423 train policy 2.2223 value 1.0410
+step 568/1423 train policy 2.1680 value 1.0150
+step 852/1423 train policy 2.1845 value 0.9617
+step 1136/1423 train policy 2.2136 value 0.9556
+step 1420/1423 train policy 2.1602 value 0.9240
+after: policy 2.1818 value 1.0098 (3s)
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it013.json mcts-nn:200:runs\v2\weights\it010.json mcts-nn:200:runs\v2\weights\it010.json mcts-nn:200:runs\v2\weights\it010.json
+300 games, 4 players, 303.7s
+avg moves 104.1, avg game 15721ms
+mcts-nn:200:runs\v2\weights\it013.json   win share per seat 27.0% +- 5.0
+mcts-nn:200:runs\v2\weights\it010.json   win share per seat 21.3% +- 4.6
+mcts-nn:200:runs\v2\weights\it010.json   win share per seat 24.8% +- 4.9
+mcts-nn:200:runs\v2\weights\it010.json   win share per seat 26.8% +- 5.0
+
+$ training\.venv\Scripts\python.exe training\report.py --run runs\v2 --players 4 --out 学习日志-第二阶段.md
+wrote 学习日志-第二阶段.md
+
+$ node packages\engine\dist-tools\tools\selfplay.js nn:runs\v2\weights\it013.json 2000 runs\v2\data\it014 300 50 0.5 14000000 0,0,1 0.3 nn:runs\main\weights\it044.json;nn:runs\v2\weights\it002.json;nn:runs\v2\weights\it010.json
+2000 games, 209397 moves, 96100 samples in 1728.4s
+
+$ training\.venv\Scripts\python.exe training\train.py --data runs\v2\data\it007 runs\v2\data\it008 runs\v2\data\it009 runs\v2\data\it010 runs\v2\data\it011 runs\v2\data\it012 runs\v2\data\it013 runs\v2\data\it014 --out runs\v2\weights\it014.json --epochs 2 --hidden 512,512,256 --init runs\v2\weights\it013.json
+767627 samples, device cuda
+before: policy 2.1747 value 1.0086
+step 284/1424 train policy 2.2203 value 1.0250
+step 568/1424 train policy 2.1934 value 1.0073
+step 852/1424 train policy 2.1586 value 0.9981
+step 1136/1424 train policy 2.1927 value 0.9272
+step 1420/1424 train policy 2.1488 value 0.9162
+after: policy 2.1803 value 1.0097 (3s)
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it014.json mcts-nn:200:runs\v2\weights\it010.json mcts-nn:200:runs\v2\weights\it010.json mcts-nn:200:runs\v2\weights\it010.json
+300 games, 4 players, 305.2s
+avg moves 104.5, avg game 15755ms
+mcts-nn:200:runs\v2\weights\it014.json   win share per seat 31.2% +- 5.2
+mcts-nn:200:runs\v2\weights\it010.json   win share per seat 22.3% +- 4.7
+mcts-nn:200:runs\v2\weights\it010.json   win share per seat 21.3% +- 4.6
+mcts-nn:200:runs\v2\weights\it010.json   win share per seat 25.2% +- 4.9
+
+$ training\.venv\Scripts\python.exe training\export_weights.py runs\v2\weights\it014.json
+wrote packages\engine\src\bot\weights.ts (2034 KiB) from runs\v2\weights\it014.json
+
+$ npx tsc -p tsconfig.build.json
+
+$ training\.venv\Scripts\python.exe training\report.py --run runs\v2 --players 4 --out 学习日志-第二阶段.md
+wrote 学习日志-第二阶段.md
+
+$ node packages\engine\dist-tools\tools\selfplay.js nn:runs\v2\weights\it014.json 2000 runs\v2\data\it015 300 50 0.5 15000000 0,0,1 0.3 nn:runs\main\weights\it044.json;nn:runs\v2\weights\it002.json;nn:runs\v2\weights\it010.json
+2000 games, 208844 moves, 95267 samples in 1725.8s
+
+$ training\.venv\Scripts\python.exe training\train.py --data runs\v2\data\it008 runs\v2\data\it009 runs\v2\data\it010 runs\v2\data\it011 runs\v2\data\it012 runs\v2\data\it013 runs\v2\data\it014 runs\v2\data\it015 --out runs\v2\weights\it015.json --epochs 2 --hidden 512,512,256 --init runs\v2\weights\it014.json
+766663 samples, device cuda
+before: policy 2.1684 value 1.0004
+step 284/1422 train policy 2.2001 value 1.0194
+step 568/1422 train policy 2.1836 value 0.9754
+step 852/1422 train policy 2.1517 value 0.9689
+step 1136/1422 train policy 2.1774 value 0.9393
+step 1420/1422 train policy 2.1470 value 0.9346
+after: policy 2.1743 value 1.0028 (3s)
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it015.json mcts-h:200 mcts-h:200 mcts-h:200
+300 games, 4 players, 94.5s
+avg moves 106.0, avg game 4925ms
+mcts-nn:200:runs\v2\weights\it015.json   win share per seat 76.8% +- 4.8
+mcts-h:200                               win share per seat 9.3% +- 3.3
+mcts-h:200                               win share per seat 5.8% +- 2.7
+mcts-h:200                               win share per seat 8.0% +- 3.1
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it015.json mcts-nn:200:runs\v2\weights\it014.json mcts-nn:200:runs\v2\weights\it014.json mcts-nn:200:runs\v2\weights\it014.json
+300 games, 4 players, 670.1s
+avg moves 104.5, avg game 34810ms
+mcts-nn:200:runs\v2\weights\it015.json   win share per seat 26.2% +- 5.0
+mcts-nn:200:runs\v2\weights\it014.json   win share per seat 24.8% +- 4.9
+mcts-nn:200:runs\v2\weights\it014.json   win share per seat 25.3% +- 4.9
+mcts-nn:200:runs\v2\weights\it014.json   win share per seat 23.7% +- 4.8
+
+$ training\.venv\Scripts\python.exe training\report.py --run runs\v2 --players 4 --out 学习日志-第二阶段.md
+wrote 学习日志-第二阶段.md
+
+$ node packages\engine\dist-tools\tools\selfplay.js nn:runs\v2\weights\it015.json 2000 runs\v2\data\it016 300 50 0.5 16000000 0,0,1 0.3 nn:runs\main\weights\it044.json;nn:runs\v2\weights\it002.json;nn:runs\v2\weights\it010.json;nn:runs\v2\weights\it014.json
+2000 games, 209168 moves, 95583 samples in 2120.1s
+
+$ training\.venv\Scripts\python.exe training\train.py --data runs\v2\data\it009 runs\v2\data\it010 runs\v2\data\it011 runs\v2\data\it012 runs\v2\data\it013 runs\v2\data\it014 runs\v2\data\it015 runs\v2\data\it016 --out runs\v2\weights\it016.json --epochs 2 --hidden 512,512,256 --init runs\v2\weights\it015.json
+766481 samples, device cuda
+before: policy 2.1687 value 0.9945
+step 284/1422 train policy 2.2043 value 1.0061
+step 568/1422 train policy 2.1474 value 1.0158
+step 852/1422 train policy 2.1832 value 0.9643
+step 1136/1422 train policy 2.1556 value 0.9223
+step 1420/1422 train policy 2.1773 value 0.9397
+after: policy 2.1755 value 0.9970 (3s)
+
+$ node packages\engine\dist-tools\tools\arena.js 4 300 mcts-nn:200:runs\v2\weights\it016.json mcts-nn:200:runs\v2\weights\it014.json mcts-nn:200:runs\v2\weights\it014.json mcts-nn:200:runs\v2\weights\it014.json
+300 games, 4 players, 305.9s
+avg moves 104.5, avg game 15917ms
+mcts-nn:200:runs\v2\weights\it016.json   win share per seat 27.2% +- 5.0
+mcts-nn:200:runs\v2\weights\it014.json   win share per seat 22.7% +- 4.7
+mcts-nn:200:runs\v2\weights\it014.json   win share per seat 21.8% +- 4.7
+mcts-nn:200:runs\v2\weights\it014.json   win share per seat 28.3% +- 5.1
+
+$ training\.venv\Scripts\python.exe training\report.py --run runs\v2 --players 4 --out 学习日志-第二阶段.md
+wrote 学习日志-第二阶段.md
+
+$ node packages\engine\dist-tools\tools\selfplay.js nn:runs\v2\weights\it016.json 2000 runs\v2\data\it017 300 50 0.5 17000000 0,0,1 0.3 nn:runs\main\weights\it044.json;nn:runs\v2\weights\it002.json;nn:runs\v2\weights\it010.json;nn:runs\v2\weights\it014.json

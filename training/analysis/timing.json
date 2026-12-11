@@ -1,0 +1,11 @@
+{
+  "champion": "v2/it014",
+  "ablateGamesPerRule": 400,
+  "decisionGames": 1000,
+  "ablate-strong": 6671.476294517517,
+  "ablate-casual": 1003.3247263431549,
+  "decisions-strong": 1235.0648124217987,
+  "decisions-casual": 533.3152573108673,
+  "report": 9.761449337005615,
+  "total": 9454.474063396454
+}

@@ -1,0 +1,36 @@
+{
+	"name": "gemtrader-viewer",
+	"private": true,
+	"version": "0.1.0",
+	"description": "Browser UI for GemTrader (中国有宝石)",
+	"license": "SEE LICENSE IN LICENSE.md",
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"main": "dist/gemtrader-viewer.iife.js",
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build",
+		"build:standalone": "vite build --mode standalone",
+		"build:demo": "vite build --mode demo",
+		"build:online": "vite build --mode online",
+		"prepublishOnly": "pnpm build",
+		"tsc": "svelte-check --tsconfig ./tsconfig.json",
+		"preview": "vite preview"
+	},
+	"dependencies": {
+		"gemtrader-engine": "workspace:*"
+	},
+	"devDependencies": {
+		"@sveltejs/vite-plugin-svelte": "7.2.0",
+		"@types/node": "24.10.1",
+		"svelte": "5.56.8",
+		"svelte-check": "4.7.4",
+		"typescript": "5.9.3",
+		"vite": "8.2.0"
+	},
+	"engines": {
+		"node": ">=24"
+	}
+}

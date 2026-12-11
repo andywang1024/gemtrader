@@ -1,0 +1,41 @@
+champion: runs/v2 iteration 14
+$ npx tsc -p tsconfig.tools.json
+$ node packages\engine\dist-tools\tools\ablate.js strong 400 training\analysis\ablate-strong.jsonl training\runs\v2\weights\champion.json none no-reserve no-blind-reserve no-double tier1-cap-5 tier1-cap-7 no-early-t3 always-buy token-hoard-cap-8
+strong: 9 rules x 400 games in 6671.2s
+  none               28.7% +- 4.4
+  no-reserve         19.4% +- 3.9
+  no-blind-reserve   25.4% +- 4.3
+  no-double          26.3% +- 4.3
+  tier1-cap-5        21.0% +- 4.0
+  tier1-cap-7        25.1% +- 4.3
+  no-early-t3        26.9% +- 4.3
+  always-buy         18.8% +- 3.8
+  token-hoard-cap-8  16.1% +- 3.6
+$ node packages\engine\dist-tools\tools\ablate.js casual 400 training\analysis\ablate-casual.jsonl training\runs\v2\weights\champion.json none no-reserve no-blind-reserve no-double tier1-cap-5 tier1-cap-7 no-early-t3 always-buy token-hoard-cap-8
+casual: 9 rules x 400 games in 1002.9s
+  none               81.5% +- 3.8
+  no-reserve         74.9% +- 4.3
+  no-blind-reserve   80.4% +- 3.9
+  no-double          80.6% +- 3.9
+  tier1-cap-5        72.0% +- 4.4
+  tier1-cap-7        75.3% +- 4.2
+  no-early-t3        81.8% +- 3.8
+  always-buy         72.4% +- 4.4
+  token-hoard-cap-8  62.9% +- 4.7
+$ node packages\engine\dist-tools\tools\decisions.js strong 1000 training\analysis\decisions-strong training\runs\v2\weights\champion.json 400 0.15
+strong: 1000 games, 26051 decisions, 3876 probes in 1234.9s, champion share 29.7% +- 2.8
+$ node packages\engine\dist-tools\tools\decisions.js casual 1000 training\analysis\decisions-casual training\runs\v2\weights\champion.json 400 0.15
+casual: 1000 games, 26261 decisions, 3963 probes in 533.2s, champion share 83.5% +- 2.3
+$ training\.venv\Scripts\python.exe training\analyze_report.py --dir training\analysis
+wrote training\analysis\结果汇总.md
+{
+  "champion": "v2/it014",
+  "ablateGamesPerRule": 400,
+  "decisionGames": 1000,
+  "ablate-strong": 6671.476294517517,
+  "ablate-casual": 1003.3247263431549,
+  "decisions-strong": 1235.0648124217987,
+  "decisions-casual": 533.3152573108673,
+  "report": 9.761449337005615,
+  "total": 9454.474063396454
+}

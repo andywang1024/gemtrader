@@ -1,0 +1,28 @@
+{
+	"name": "gemtrader",
+	"version": "0.0.0",
+	"private": true,
+	"description": "GemTrader (中国有宝石): gem-trading card game with a self-play-trained AI, engine + viewer + online server. Non-commercial license.",
+	"license": "SEE LICENSE IN LICENSE.md",
+	"type": "module",
+	"scripts": {
+		"dev": "pnpm --filter gemtrader-viewer dev",
+		"build": "pnpm --filter gemtrader-engine build && pnpm --filter gemtrader-viewer build",
+		"standalone": "pnpm --filter gemtrader-engine build && pnpm --filter gemtrader-viewer build:standalone",
+		"test": "pnpm --filter gemtrader-engine test && pnpm --filter gemtrader-server test",
+		"tsc": "pnpm --filter gemtrader-engine tsc && pnpm --filter gemtrader-engine build && pnpm --filter gemtrader-viewer tsc && pnpm --filter gemtrader-server tsc",
+		"fmt": "oxfmt",
+		"fmt:check": "oxfmt --check",
+		"lint": "oxlint",
+		"check": "pnpm fmt:check && pnpm lint && pnpm tsc && pnpm test && pnpm build",
+		"online": "pnpm --filter gemtrader-engine build && pnpm --filter gemtrader-viewer build:online && pnpm --filter gemtrader-server build && pnpm --filter gemtrader-server start"
+	},
+	"devDependencies": {
+		"oxfmt": "0.61.0",
+		"oxlint": "1.76.0"
+	},
+	"engines": {
+		"node": ">=24"
+	},
+	"packageManager": "pnpm@11.11.0"
+}
