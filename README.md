@@ -1,11 +1,11 @@
 # 中国有宝石（GemTrader）
 
-一款国风宝石收集策略桌游（2–4 人），以及一个从零开始、自我对弈训练出来的桌游 AI。
+一款国风宝石收集策略桌游（2–4 人），以及一个从零开始、自我对弈训练出来的桌游 AI。规则与桌游《Splendor》（璀璨宝石）的基础版相同，这是一个非官方的同人研究项目。
 
 **[在线试玩](https://andywang1024.github.io/gemtrader/)**：打开就能玩，AI 在你的浏览器里运行，第一次加载要下载约 15 MB 的网络权重。
 
-> **English summary.** A Chinese-ink-style gem-trading engine-building card game (2–4 players) with
-> an AlphaZero-style AI: information-set MCTS guided by a policy/value network, trained from scratch
+> **English summary.** An unofficial fan implementation of the base rules of the board game
+> Splendor (2–4 players), with original Chinese-ink-style art and names, and an AlphaZero-style AI: information-set MCTS guided by a policy/value network, trained from scratch
 > by self-play (first in TypeScript on the CPU, then with a Rust engine and batched GPU inference,
 > about 1.9 million self-play games for the current 3/4-player network). The full code, trained
 > weights, training scripts and the training diaries are published here for study and research.
@@ -99,14 +99,14 @@ cd engine-rs && cargo build --release && cd ..   # 生成 Rust 动态库；gtrs.
 - 所有洗牌都由种子决定，种子加走法记录可以完整复现一局。
 - 隐藏信息：牌堆永远对玩家不可见；从桌面保留的卡对所有人公开，盲抽保留的卡只有自己能看到。AI 每次模拟都会重新洗一遍它看不到的牌，不偷看任何隐藏信息。
 
-卡牌和贵人的数值是功能性的游戏规则数据。卡牌、贵人、宝石的名字和美术都是本项目原创的。本项目与任何桌游出版商无关。引擎对外的接口（`packages/engine/wrapper.ts`）兼容 boardgamers.space 的 Engine API。
+规则和卡牌、贵人的数值与《Splendor》基础版相同，属于功能性的游戏规则数据；卡牌、贵人、宝石的名字和美术都是本项目原创的。Splendor 是 Space Cowboys / Asmodee 的商标，本项目是非官方的同人作品，与出版商无关，也未获其认可。如果权利人对本项目有任何异议，请提 issue，我会第一时间处理。引擎对外的接口（`packages/engine/wrapper.ts`）兼容 boardgamers.space 的 Engine API。
 
 ## 许可证
 
 - **代码**（源代码、脚本、配置）：[PolyForm Noncommercial 1.0.0](LICENSE.md)。
 - **美术、网络权重、训练日志和分析数据**（`packages/viewer/public/art/`、`packages/engine/src/bot/weights*.ts`、`training/` 下的 `.md`、`.out`、`analysis/`）：[CC BY-NC 4.0](LICENSE-ASSETS.txt)。
 
-简单说：个人学习、研究、教学、非营利使用都可以，转载和二次开发请注明出处；**任何商业用途都不可以**（包括上架收费、内购、广告变现、把 AI 或权重用于商业产品）。需要商业授权，请在 GitHub 上联系作者。
+简单说：个人学习、研究、教学、非营利使用都可以，转载和二次开发请注明出处；**任何商业用途都不可以**（包括上架收费、内购、广告变现、把 AI 或权重用于商业产品）。本项目不提供商业授权。
 
 严格来说，这不是 OSI 定义的“开源”，而是“源码公开、非商用”。
 
