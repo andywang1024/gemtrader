@@ -412,8 +412,8 @@ function profileForm(): HTMLElement {
 					capacity.maintenance
 						? "服务器即将维护，暂时不能新建房间，请稍后再来"
 						: serverFull
-						? `服务器房间已满（${capacity.rooms}/${capacity.max}），暂时不能新建房间，可以输入房间号加入朋友的房间`
-						: `服务器可同时开 ${capacity.max} 个房间，现在已开 ${capacity.rooms} 个`
+							? `服务器房间已满（${capacity.rooms}/${capacity.max}），暂时不能新建房间，可以输入房间号加入朋友的房间`
+							: `服务器可同时开 ${capacity.max} 个房间，现在已开 ${capacity.rooms} 个`
 				)
 			: null;
 
@@ -455,7 +455,7 @@ function profileForm(): HTMLElement {
 					button("我的战绩", () => send({ t: "stats" }), "ol-link"),
 					button("排行榜", () => send({ t: "leaderboard" }), "ol-link")
 				)
-			: null,
+			: null
 	);
 }
 
@@ -793,9 +793,7 @@ function closingLine(view: RoomView): HTMLElement | null {
 		const minutes = Math.ceil((closesAt - (Date.now() + clockOffset)) / 60_000);
 		line.classList.toggle("ol-notice", minutes <= 3);
 		line.textContent =
-			minutes > 1
-				? `房间开了太久不开始会自动关闭：还有约 ${minutes} 分钟`
-				: "房间马上就要自动关闭了，请尽快开始游戏";
+			minutes > 1 ? `房间开了太久不开始会自动关闭：还有约 ${minutes} 分钟` : "房间马上就要自动关闭了，请尽快开始游戏";
 	};
 	update();
 	const timer = window.setInterval(() => (line.isConnected ? update() : window.clearInterval(timer)), 10_000);

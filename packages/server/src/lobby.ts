@@ -425,9 +425,7 @@ export class Lobby {
 
 	adminSnapshot(): AdminSnapshot {
 		const ipsOf = (room: Room, key: string) => [
-			...new Set(
-				[...room.connections].filter((c) => c.key === key).map((c) => (c as Client).ip ?? "?")
-			),
+			...new Set([...room.connections].filter((c) => c.key === key).map((c) => (c as Client).ip ?? "?")),
 		];
 		const rooms = [...this.rooms.values()].map((room) => {
 			const d = room.data;

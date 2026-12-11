@@ -6,5 +6,13 @@
 	"singleQuote": false,
 	"trailingComma": "es5",
 	"svelte": true,
-	"ignorePatterns": ["**/dist/**", "**/dist-test/**", "**/node_modules/**", "pnpm-lock.yaml", "packages/engine/src/bot/weights*.ts"]
+	"ignorePatterns": [
+		"**/dist/**",
+		"**/dist-test/**",
+		"**/node_modules/**",
+		"pnpm-lock.yaml",
+		"packages/engine/src/bot/weights*.ts",
+		"LICENSE.md",
+		"training/**"
+	]
 }

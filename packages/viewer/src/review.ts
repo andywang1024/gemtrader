@@ -165,8 +165,7 @@ export function showReview(
 		turn.textContent = `第 ${item.at + 1} 手`;
 		const mine = document.createElement("span");
 		mine.className = "rv-mine";
-		mine.textContent =
-			say(position, observer, item.move) + (item.mine ? `（胜率 ${pct(item.mine.winRate)}）` : "");
+		mine.textContent = say(position, observer, item.move) + (item.mine ? `（胜率 ${pct(item.mine.winRate)}）` : "");
 		const tag = document.createElement("span");
 		tag.className = `rv-tag rv-${v.tone}-t`;
 		tag.textContent = v.label;

@@ -1,7 +1,7 @@
 {
 	"name": "gemtrader-engine",
-	"private": true,
 	"version": "0.1.1",
+	"private": true,
 	"description": "GemTrader rules engine, AI (MCTS + policy/value network) and coach",
 	"license": "SEE LICENSE IN LICENSE.md",
 	"files": [

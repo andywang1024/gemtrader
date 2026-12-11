@@ -101,11 +101,16 @@ function startGame(): void {
 	let finished: import("gemtrader-engine").GameState | null = null;
 	const reviewButton = controlButton("AI 复盘", () => {
 		if (finished) {
-			showReview(finished, 0, (at) => {
-				emitter.emit("replay:start" as never);
-				emitter.emit("replay:to" as never, at as never);
-				exitReplay.hidden = false;
-			}, localReview(finished, 0));
+			showReview(
+				finished,
+				0,
+				(at) => {
+					emitter.emit("replay:start" as never);
+					emitter.emit("replay:to" as never, at as never);
+					exitReplay.hidden = false;
+				},
+				localReview(finished, 0)
+			);
 		}
 	});
 	reviewButton.hidden = true;
